@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For My Meri Pyari Pratishta 💌</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --deep-rose: #ff69b4;
+            --cream: #faf0e6;
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #faf0e6 0%, #f5e6d3 50%, #faf0e6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rose-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(183,110,121,0.3);
+        }
+
+        .nav-item {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(183,110,121,0.2);
+            color: var(--deep-rose);
+        }
+
+        /* Container */
+        .container {
+            text-align: center;
+            padding: 120px 20px 50px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: var(--rose-gold);
+            opacity: 0.7;
+            margin-bottom: 50px;
+        }
+
+        /* Envelope */
+        .envelope-container {
+            perspective: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .envelope {
+            width: 400px;
+            height: 280px;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope.open {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8d5c4, #d4c4b0);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(135deg, #d4c4b0, #c4b4a0);
+            border-radius: 20px 20px 0 0;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-seal {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(183,110,121,0.4);
+            margin-top: 40px;
+        }
+
+        .envelope-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--rose-gold);
+        }
+
+        /* Letter */
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-height: 0;
+            background: #fffef8;
+            border-radius: 10px;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.8s ease 0.3s;
+            z-index: 2;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .envelope.open + .letter {
+            max-height: 600px;
+            padding: 30px;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .letter::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter::-webkit-scrollbar-track {
+            background: rgba(183,110,121,0.1);
+            border-radius: 4px;
+        }
+
+        .letter::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 4px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(183,110,121,0.2);
+        }
+
+        .letter-to {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+        }
+
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #555;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+
+        .letter-signature {
+            margin-top: 40px;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+        }
+
+        .beating-heart {
+            display: inline-block;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* Pet Names Display */
+        .pet-names {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255,182,193,0.2), rgba(221,160,221,0.2));
+            border-radius: 15px;
+        }
+
+        .pet-name {
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pet-name:nth-child(1) { animation-delay: 0s; }
+        .pet-name:nth-child(2) { animation-delay: 0.2s; }
+        .pet-name:nth-child(3) { animation-delay: 0.4s; }
+        .pet-name:nth-child(4) { animation-delay: 0.6s; }
+        .pet-name:nth-child(5) { animation-delay: 0.8s; }
+        .pet-name:nth-child(6) { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Wax Seal Animation */
+        .wax-seal {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            border-radius: 50%;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(183,110,121,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+
+            .envelope {
+                width: 300px;
+                height: 210px;
+            }
+
+            .envelope.open + .letter {
+                max-height: 600px;
+                padding: 25px;
+            }
+
+            .letter-content {
+                font-size: 1.1rem;
+            }
+
+            .pet-names {
+                gap: 8px;
+            }
+
+            .pet-name {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="home.html" class="nav-item">Home</a>
+        <a href="musicbox.html" class="nav-item">Our Song</a>
+        <a href="timeline.html" class="nav-item">Our Story</a>
+        <a href="letter.html" class="nav-item active">Love Letter</a>
+        <a href="reasons.html" class="nav-item">18 Reasons</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+        <a href="finale.html" class="nav-item">Finale</a>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+        <h1 class="page-title">A Letter For My Meri Pyari Pratishta</h1>
+        <p class="page-subtitle">Click the envelope to read my feelings</p>
+
+        <!-- Envelope -->
+        <div class="envelope-container">
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-body"></div>
+                <div class="envelope-flap">
+                    <div class="envelope-seal">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="envelope-text">To My Babuu</div>
+            </div>
+
+            <!-- Letter -->
+            <div class="letter" id="letter">
+                <div class="letter-header">
+                    <p class="letter-to">My Dearest Pratishta,</p>
+                </div>
+                <div class="letter-content" id="letterContent">
+                    <p>On this special day, I want you to know that you are the most precious gift in my life. Your smile brightens my darkest days, and your love fills my heart with endless joy.</p>
+                    
+                    <p>Every moment with you feels like a beautiful dream I never want to wake up from. You are my best friend, my partner, my everything.</p>
+                    
+                    <p>Thank you for being you - for your kindness, your laughter, your strength, and your love. I am so grateful to have you in my life.</p>
+                    
+                    <p>Happy Birthday, my love. May this year bring you as much happiness as you bring to my life every single day.</p>
+                </div>
+
+                <!-- Pet Names Display -->
+                <div class="pet-names">
+                    <span class="pet-name">Babuu 💕</span>
+                    <span class="pet-name">Jaanu 💖</span>
+                    <span class="pet-name">Nanyy 💗</span>
+                    <span class="pet-name">Bagguuu 💝</span>
+                    <span class="pet-name">Laddo Rani 💓</span>
+                    <span class="pet-name">Meri Dimpli Wali Pratishta 💘</span>
+                </div>
+
+                <div class="wax-seal">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="letter-signature">
+                    Forever Yours,<br>
+                    Your Laddo <span class="beating-heart">❤️</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Open Letter
+        let isOpen = false;
+
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            
+            if (!isOpen) {
+                envelope.classList.add('open');
+                isOpen = true;
+                
+                // Animate pet names
+                gsap.from('.pet-name', {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    delay: 1
+                });
+            }
+        }
+
+        // GSAP Animations
+        gsap.from('.page-title', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.envelope', {
+            opacity: 0,
+            scale: 0.8,
+            duration: 1,
+            delay: 0.5,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>

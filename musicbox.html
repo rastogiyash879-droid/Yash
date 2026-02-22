@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Song 🎵</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --deep-rose: #ff69b4;
+            --neon-pink: #ff1493;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a0a1a 50%, #2d1b4a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rose-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-item {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(183,110,121,0.3);
+            color: var(--deep-rose);
+        }
+
+        /* Container */
+        .container {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(183,110,121,0.5);
+        }
+
+        .page-subtitle {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        /* 4D Cube Container */
+        .cube-container {
+            width: 350px;
+            height: 350px;
+            margin: 0 auto 40px;
+            perspective: 1200px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate4D 15s infinite linear;
+            cursor: pointer;
+        }
+
+        .cube:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotate4D {
+            0% { 
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); 
+            }
+            25% { 
+                transform: rotateX(90deg) rotateY(90deg) rotateZ(45deg); 
+            }
+            50% { 
+                transform: rotateX(180deg) rotateY(180deg) rotateZ(90deg); 
+            }
+            75% { 
+                transform: rotateX(270deg) rotateY(270deg) rotateZ(135deg); 
+            }
+            100% { 
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); 
+            }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(183,110,121,0.2);
+            border: 3px solid var(--rose-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            backface-visibility: visible;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(183,110,121,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cube-face:hover {
+            box-shadow: 0 0 50px rgba(255,105,180,0.6);
+            border-color: var(--deep-rose);
+        }
+
+        .cube-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cube-face.front { transform: translateZ(175px); }
+        .cube-face.back { transform: rotateY(180deg) translateZ(175px); }
+        .cube-face.right { transform: rotateY(90deg) translateZ(175px); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(175px); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(175px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(175px); }
+
+        /* Face Labels */
+        .face-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cube-face:hover .face-label {
+            opacity: 1;
+        }
+
+        /* Floor Reflection */
+        .floor {
+            width: 400px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: radial-gradient(ellipse, rgba(183,110,121,0.3) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: pulseFloor 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseFloor {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Music Controls */
+        .music-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(183,110,121,0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(183,110,121,0.6);
+        }
+
+        .play-btn.playing {
+            animation: pulseBtn 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { box-shadow: 0 10px 40px rgba(183,110,121,0.4); }
+            50% { box-shadow: 0 10px 60px rgba(255,20,147,0.6); }
+        }
+
+        /* Sound Wave Bars */
+        .sound-waves {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 60px;
+        }
+
+        .wave-bar {
+            width: 6px;
+            background: linear-gradient(to top, var(--rose-gold), var(--deep-rose));
+            border-radius: 3px;
+            transition: height 0.3s ease;
+        }
+
+        .wave-bar:nth-child(1) { height: 20px; }
+        .wave-bar:nth-child(2) { height: 40px; }
+        .wave-bar:nth-child(3) { height: 30px; }
+        .wave-bar:nth-child(4) { height: 50px; }
+        .wave-bar:nth-child(5) { height: 25px; }
+        .wave-bar:nth-child(6) { height: 45px; }
+        .wave-bar:nth-child(7) { height: 35px; }
+
+        .playing .wave-bar {
+            animation: wave 0.5s ease-in-out infinite alternate;
+        }
+
+        .playing .wave-bar:nth-child(1) { animation-delay: 0s; }
+        .playing .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .playing .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .playing .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .playing .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+        .playing .wave-bar:nth-child(6) { animation-delay: 0.5s; }
+        .playing .wave-bar:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes wave {
+            0% { height: 10px; }
+            100% { height: 60px; }
+        }
+
+        /* Song Info */
+        .song-info {
+            margin-top: 25px;
+            color: white;
+            min-height: 60px;
+        }
+
+        .song-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 5px;
+        }
+
+        .song-artist {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Click indicator */
+        .click-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cube-face:hover .click-indicator {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+            
+            .cube-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .cube-face {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .cube-face.front { transform: translateZ(125px); }
+            .cube-face.back { transform: rotateY(180deg) translateZ(125px); }
+            .cube-face.right { transform: rotateY(90deg) translateZ(125px); }
+            .cube-face.left { transform: rotateY(-90deg) translateZ(125px); }
+            .cube-face.top { transform: rotateX(90deg) translateZ(125px); }
+            .cube-face.bottom { transform: rotateX(-90deg) translateZ(125px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="home.html" class="nav-item">Home</a>
+        <a href="musicbox.html" class="nav-item active">Our Song</a>
+        <a href="timeline.html" class="nav-item">Our Story</a>
+        <a href="letter.html" class="nav-item">Love Letter</a>
+        <a href="reasons.html" class="nav-item">18 Reasons</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+        <a href="finale.html" class="nav-item">Finale</a>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1 class="page-title">Our Special Songs 🎵</h1>
+        <p class="page-subtitle">Click on any face to play a different song</p>
+
+        <!-- 4D Cube with 6 Faces -->
+        <div class="cube-container">
+            <div class="cube" id="cube">
+                <div class="cube-face front" onclick="playSong(0)">
+                    <img src="9 (15).jpg" alt="Song 1">
+                    <div class="face-label">Song 1</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face back" onclick="playSong(1)">
+                    <img src="9 (16).jpg" alt="Song 2">
+                    <div class="face-label">Song 2</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face right" onclick="playSong(2)">
+                    <img src="9 (17).jpg" alt="Song 3">
+                    <div class="face-label">Song 3</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face left" onclick="playSong(3)">
+                    <img src="9 (18).jpg" alt="Song 4">
+                    <div class="face-label">Song 4</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face top" onclick="playSong(4)">
+                    <img src="9 (19).jpg" alt="Song 5">
+                    <div class="face-label">Song 5</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+                <div class="cube-face bottom" onclick="playSong(5)">
+                    <img src="9 (20).jpg" alt="Song 6">
+                    <div class="face-label">Song 6</div>
+                    <div class="click-indicator">Click to Play ▶</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floor Reflection -->
+        <div class="floor"></div>
+
+        <!-- Music Controls -->
+        <div class="music-controls">
+            <div class="sound-waves" id="soundWaves">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+
+            <button class="play-btn" id="playBtn" onclick="togglePlay()">
+                <i class="fas fa-play" id="playIcon"></i>
+            </button>
+
+            <div class="sound-waves" id="soundWaves2">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+        </div>
+
+        <!-- Song Info -->
+        <div class="song-info">
+            <p class="song-title" id="songTitle">Select a Song</p>
+            <p class="song-artist" id="songArtist">Click on any cube face</p>
+        </div>
+
+        <p class="instructions">Each face plays a different special song 💕</p>
+    </div>
+
+    <!-- Audio Elements for 6 Songs -->
+    <audio id="audioPlayer"></audio>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Songs Data - Add your song files here
+        const songs = [
+            { title: "Perfect", artist: "Ed Sheeran", file: "song1.mp3" },
+            { title: "All of Me", artist: "John Legend", file: "song2.mp3" },
+            { title: "A Thousand Years", artist: "Christina Perri", file: "song3.mp3" },
+            { title: "Can't Help Falling in Love", artist: "Elvis Presley", file: "song4.mp3" },
+            { title: "Your Song", artist: "Elton John", file: "song5.mp3" },
+            { title: "Thinking Out Loud", artist: "Ed Sheeran", file: "song6.mp3" }
+        ];
+
+        let currentSongIndex = -1;
+        let isPlaying = false;
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const soundWaves = document.querySelectorAll('.sound-waves');
+        const songTitle = document.getElementById('songTitle');
+        const songArtist = document.getElementById('songArtist');
+
+        // Play Song Function
+        function playSong(index) {
+            // Stop current song if playing
+            if (currentSongIndex === index && isPlaying) {
+                togglePlay();
+                return;
+            }
+
+            currentSongIndex = index;
+            const song = songs[index];
+            
+            // Update UI
+            songTitle.textContent = song.title;
+            songArtist.textContent = song.artist;
+            
+            // Set audio source
+            audioPlayer.src = song.file;
+            
+            // Play audio
+            audioPlayer.play().then(() => {
+                isPlaying = true;
+                playIcon.className = 'fas fa-pause';
+                playBtn.classList.add('playing');
+                soundWaves.forEach(wave => wave.classList.add('playing'));
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+                // Still update UI even if audio fails (for demo)
+                isPlaying = true;
+                playIcon.className = 'fas fa-pause';
+                playBtn.classList.add('playing');
+                soundWaves.forEach(wave => wave.classList.add('playing'));
+            });
+        }
+
+        // Toggle Play/Pause
+        function togglePlay() {
+            if (currentSongIndex === -1) {
+                // If no song selected, play first one
+                playSong(0);
+                return;
+            }
+
+            if (isPlaying) {
+                audioPlayer.pause();
+                isPlaying = false;
+                playIcon.className = 'fas fa-play';
+                playBtn.classList.remove('playing');
+                soundWaves.forEach(wave => wave.classList.remove('playing'));
+            } else {
+                audioPlayer.play().then(() => {
+                    isPlaying = true;
+                    playIcon.className = 'fas fa-pause';
+                    playBtn.classList.add('playing');
+                    soundWaves.forEach(wave => wave.classList.add('playing'));
+                }).catch(e => {
+                    console.log('Audio play failed:', e);
+                });
+            }
+        }
+
+        // Handle audio ended
+        audioPlayer.addEventListener('ended', () => {
+            isPlaying = false;
+            playIcon.className = 'fas fa-play';
+            playBtn.classList.remove('playing');
+            soundWaves.forEach(wave => wave.classList.remove('playing'));
+        });
+
+        // GSAP Animations
+        gsap.from('.page-title', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.page-subtitle', {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            delay: 0.3,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.cube-container', {
+            opacity: 0,
+            scale: 0.8,
+            duration: 1.2,
+            delay: 0.5,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.floor', {
+            opacity: 0,
+            scale: 0.5,
+            duration: 1,
+            delay: 0.8,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>

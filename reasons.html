@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 Reasons Why I Love You 💖</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --soft-pink: #ffb6c1;
+            --rose-gold: #b76e79;
+            --lavender: #e6e6fa;
+            --deep-rose: #ff69b4;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 50%, #ffe4ec 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rose-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .nav-item {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(183,110,121,0.2);
+            color: var(--deep-rose);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 150px 20px 60px;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            color: var(--rose-gold);
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        /* Cards Grid */
+        .cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Flip Card */
+        .flip-card {
+            background: transparent;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flip-card-front {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 10px 30px rgba(183,110,121,0.2);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            color: white;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .reason-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--rose-gold);
+            margin-bottom: 20px;
+        }
+
+        .reason-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+        }
+
+        .reason-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: var(--rose-gold);
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+
+        .reason-content {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .reason-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Floating Hearts Background */
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            animation: floatHeart 8s ease-in-out infinite;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* UNO Reverse Section */
+        .uno-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(255,182,193,0.3) 0%, rgba(221,160,221,0.3) 100%);
+        }
+
+        .uno-card {
+            width: 280px;
+            height: 380px;
+            margin: 0 auto 30px;
+            position: relative;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(255,71,87,0.4);
+            transition: all 0.6s ease;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .uno-card:hover {
+            transform: rotateY(180deg) scale(1.05);
+        }
+
+        .uno-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .uno-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,71,87,0.7), rgba(255,107,129,0.7));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .uno-card-inner {
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        .uno-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .uno-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+        }
+
+        .uno-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--rose-gold);
+            margin-bottom: 30px;
+        }
+
+        .response-input {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .response-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(183,110,121,0.3);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.5);
+            resize: none;
+            margin-bottom: 15px;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(183,110,121,0.3);
+        }
+
+        /* Heart Explosion */
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        .explosion-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .flip-card {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Floating Hearts -->
+    <div id="floatingHearts"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="home.html" class="nav-item">Home</a>
+        <a href="musicbox.html" class="nav-item">Our Song</a>
+        <a href="timeline.html" class="nav-item">Our Story</a>
+        <a href="letter.html" class="nav-item">Love Letter</a>
+        <a href="reasons.html" class="nav-item active">18 Reasons</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+        <a href="finale.html" class="nav-item">Finale</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="page-title">18 Reasons Why I Love You</h1>
+        <p class="page-subtitle">Click each card to discover why you're my everything</p>
+    </header>
+
+    <!-- Cards Container -->
+    <div class="cards-container">
+        <!-- Reason 1 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">1</div>
+                    <div class="reason-icon">😊</div>
+                    <h3 class="reason-title">Your Beautiful Smile</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your smile lights up even my darkest days.</p>
+                        <p>2. It has the power to melt away all my worries instantly.</p>
+                        <p>3. When you smile, the whole world seems brighter.</p>
+                        <p>4. It's the first thing I think of when I wake up.</p>
+                        <p>5. Your smile is my favorite sight in the entire universe.</p>
+                        <p>6. It reflects the beautiful soul you have inside.</p>
+                        <p>7. Every time you smile at me, I fall in love all over again.</p>
+                        <p>8. Your smile is contagious and spreads joy everywhere.</p>
+                        <p>9. It's the most genuine and pure expression of happiness.</p>
+                        <p>10. I would do anything to keep that smile on your face forever.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 2 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">2</div>
+                    <div class="reason-icon">💝</div>
+                    <h3 class="reason-title">Your Kind Heart</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You care for everyone around you selflessly.</p>
+                        <p>2. Your kindness knows no bounds or limits.</p>
+                        <p>3. You always put others before yourself.</p>
+                        <p>4. Your compassion touches everyone you meet.</p>
+                        <p>5. You have a way of making people feel special.</p>
+                        <p>6. Your generosity comes from a place of pure love.</p>
+                        <p>7. You never hesitate to help those in need.</p>
+                        <p>8. Your heart is as vast as the ocean.</p>
+                        <p>9. You forgive easily and love unconditionally.</p>
+                        <p>10. Your kindness makes the world a better place.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 3 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">3</div>
+                    <div class="reason-icon">🤗</div>
+                    <h3 class="reason-title">Your Warm Hugs</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your hugs feel like home to me.</p>
+                        <p>2. They have the power to heal all my pain.</p>
+                        <p>3. In your arms, I feel completely safe.</p>
+                        <p>4. Your hugs are the best medicine for any bad day.</p>
+                        <p>5. They make all my worries disappear instantly.</p>
+                        <p>6. I could stay in your embrace forever.</p>
+                        <p>7. Your hugs speak louder than any words.</p>
+                        <p>8. They fill me with warmth and love.</p>
+                        <p>9. Every hug feels like the first time.</p>
+                        <p>10. Your arms are my favorite place to be.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 4 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">4</div>
+                    <div class="reason-icon">😂</div>
+                    <h3 class="reason-title">Your Sense of Humor</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You make me laugh even when I don't want to.</p>
+                        <p>2. Your jokes are the highlight of my day.</p>
+                        <p>3. We share the same weird sense of humor.</p>
+                        <p>4. You can turn any situation into something funny.</p>
+                        <p>5. Your laughter is music to my ears.</p>
+                        <p>6. You know exactly how to cheer me up.</p>
+                        <p>7. Our inside jokes make us unique.</p>
+                        <p>8. You never fail to put a smile on my face.</p>
+                        <p>9. Life with you is never boring.</p>
+                        <p>10. Your humor makes every moment memorable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 5 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">5</div>
+                    <div class="reason-icon">🎧</div>
+                    <h3 class="reason-title">How You Listen</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You listen to me without judgment.</p>
+                        <p>2. You remember every little detail I share.</p>
+                        <p>3. You make me feel truly heard and understood.</p>
+                        <p>4. Your advice always comes from the heart.</p>
+                        <p>5. You listen even when I'm being unreasonable.</p>
+                        <p>6. You give me your full attention always.</p>
+                        <p>7. You know when I need to talk and when I need silence.</p>
+                        <p>8. Your patience while listening is endless.</p>
+                        <p>9. You validate my feelings without dismissing them.</p>
+                        <p>10. You make me feel like my thoughts matter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 6 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">6</div>
+                    <div class="reason-icon">💪</div>
+                    <h3 class="reason-title">Your Strength</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You face challenges with courage and grace.</p>
+                        <p>2. Your resilience inspires me every day.</p>
+                        <p>3. You never give up no matter how hard it gets.</p>
+                        <p>4. Your strength gives me strength.</p>
+                        <p>5. You handle difficulties with such poise.</p>
+                        <p>6. Your determination is truly admirable.</p>
+                        <p>7. You stand tall even in the face of adversity.</p>
+                        <p>8. Your inner strength is incredibly powerful.</p>
+                        <p>9. You inspire me to be stronger.</p>
+                        <p>10. Your strength makes me proud to know you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue with Reasons 7-18 -->
+        <!-- Reason 7 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">7</div>
+                    <div class="reason-icon">🌟</div>
+                    <h3 class="reason-title">Your Intelligence</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your mind is incredibly sharp and brilliant.</p>
+                        <p>2. I love our deep conversations about everything.</p>
+                        <p>3. Your perspective always opens my eyes.</p>
+                        <p>4. You challenge me to think differently.</p>
+                        <p>5. Your wisdom goes beyond your years.</p>
+                        <p>6. I learn something new from you every day.</p>
+                        <p>7. Your curiosity about the world is inspiring.</p>
+                        <p>8. You have a beautiful way with words.</p>
+                        <p>9. Your intelligence is incredibly attractive.</p>
+                        <p>10. You make me want to be smarter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 8 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">8</div>
+                    <div class="reason-icon">🎨</div>
+                    <h3 class="reason-title">Your Creativity</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You see beauty in things others miss.</p>
+                        <p>2. Your creative mind never ceases to amaze me.</p>
+                        <p>3. You bring color to my black and white days.</p>
+                        <p>4. Your imagination knows no bounds.</p>
+                        <p>5. You create magic out of ordinary moments.</p>
+                        <p>6. Your artistic soul speaks to mine.</p>
+                        <p>7. You inspire me to see the world differently.</p>
+                        <p>8. Your creativity makes life more beautiful.</p>
+                        <p>9. You have a unique way of expressing yourself.</p>
+                        <p>10. Your creative spirit is truly captivating.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 9 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">9</div>
+                    <div class="reason-icon">🤝</div>
+                    <h3 class="reason-title">Your Loyalty</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your loyalty is unwavering and true.</p>
+                        <p>2. I know you'll always have my back.</p>
+                        <p>3. You stand by me even when I'm wrong.</p>
+                        <p>4. Your commitment to us is beautiful.</p>
+                        <p>5. I trust you with all my heart.</p>
+                        <p>6. Your faithfulness means everything to me.</p>
+                        <p>7. You choose us every single day.</p>
+                        <p>8. Your loyalty makes me feel secure.</p>
+                        <p>9. You're my partner in everything.</p>
+                        <p>10. I know you're always there for me.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 10 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">10</div>
+                    <div class="reason-icon">🌅</div>
+                    <h3 class="reason-title">Your Optimism</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You always see the silver lining.</p>
+                        <p>2. Your positivity is contagious.</p>
+                        <p>3. You help me see the good in every situation.</p>
+                        <p>4. Your hope never fades even in tough times.</p>
+                        <p>5. You believe in better days ahead.</p>
+                        <p>6. Your optimism lifts my spirits.</p>
+                        <p>7. You remind me that storms don't last forever.</p>
+                        <p>8. Your positive energy fills my life.</p>
+                        <p>9. You make me believe in miracles.</p>
+                        <p>10. Your optimism is a gift to everyone around you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 11 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">11</div>
+                    <div class="reason-icon">🎁</div>
+                    <h3 class="reason-title">Your Thoughtfulness</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You remember the little things that matter to me.</p>
+                        <p>2. Your surprises always come from the heart.</p>
+                        <p>3. You know what I need before I say it.</p>
+                        <p>4. Your gestures show how much you care.</p>
+                        <p>5. You make ordinary days feel special.</p>
+                        <p>6. Your thoughtfulness touches my soul.</p>
+                        <p>7. You pay attention to what makes me happy.</p>
+                        <p>8. Your gifts are always meaningful.</p>
+                        <p>9. You go out of your way to make me smile.</p>
+                        <p>10. Your thoughtfulness makes me feel cherished.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 12 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">12</div>
+                    <div class="reason-icon">🦋</div>
+                    <h3 class="reason-title">Your Beauty</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your outer beauty takes my breath away.</p>
+                        <p>2. But your inner beauty shines even brighter.</p>
+                        <p>3. You become more beautiful to me every day.</p>
+                        <p>4. Your beauty is unique and captivating.</p>
+                        <p>5. You don't need makeup to look stunning.</p>
+                        <p>6. Your beauty comes from your kind soul.</p>
+                        <p>7. I fall for you more with each passing moment.</p>
+                        <p>8. Your beauty is timeless and eternal.</p>
+                        <p>9. You're the most beautiful person I know.</p>
+                        <p>10. Your beauty makes my heart skip a beat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 13 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">13</div>
+                    <div class="reason-icon">🏠</div>
+                    <h3 class="reason-title">You Feel Like Home</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. With you, I feel like I truly belong.</p>
+                        <p>2. Your presence is my comfort zone.</p>
+                        <p>3. Home isn't a place, it's wherever you are.</p>
+                        <p>4. You make me feel safe and accepted.</p>
+                        <p>5. I can be completely myself with you.</p>
+                        <p>6. Your love feels like a warm embrace.</p>
+                        <p>7. You are my sanctuary in this chaotic world.</p>
+                        <p>8. With you, I never feel lost.</p>
+                        <p>9. You are where my heart finds peace.</p>
+                        <p>10. You're the home I never want to leave.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 14 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">14</div>
+                    <div class="reason-icon">🌈</div>
+                    <h3 class="reason-title">How You Accept Me</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You love me despite all my flaws.</p>
+                        <p>2. You never try to change who I am.</p>
+                        <p>3. You embrace my quirks and weirdness.</p>
+                        <p>4. Your acceptance makes me feel worthy.</p>
+                        <p>5. You love the parts of me I hide from others.</p>
+                        <p>6. You make me feel enough just as I am.</p>
+                        <p>7. Your unconditional love is a rare gift.</p>
+                        <p>8. You see the best in me when I can't.</p>
+                        <p>9. Your acceptance heals my insecurities.</p>
+                        <p>10. You love me for who I truly am.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 15 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">15</div>
+                    <div class="reason-icon">🎯</div>
+                    <h3 class="reason-title">Your Ambition</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. Your drive to succeed inspires me daily.</p>
+                        <p>2. You chase your dreams with passion.</p>
+                        <p>3. Your dedication to your goals is admirable.</p>
+                        <p>4. You never settle for less than you deserve.</p>
+                        <p>5. Your ambition pushes me to be better.</p>
+                        <p>6. You work hard for what you want.</p>
+                        <p>7. Your determination is incredibly attractive.</p>
+                        <p>8. You inspire me to pursue my own dreams.</p>
+                        <p>9. Your success is well-deserved.</p>
+                        <p>10. I'm proud of everything you achieve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 16 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">16</div>
+                    <div class="reason-icon">🎭</div>
+                    <h3 class="reason-title">Your Authenticity</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You are always genuine and real.</p>
+                        <p>2. You never pretend to be someone you're not.</p>
+                        <p>3. Your authenticity is refreshing and rare.</p>
+                        <p>4. You speak your truth even when it's hard.</p>
+                        <p>5. Your honesty builds trust between us.</p>
+                        <p>6. You don't hide behind masks or facades.</p>
+                        <p>7. Your realness makes me feel safe.</p>
+                        <p>8. You inspire me to be authentic too.</p>
+                        <p>9. Your truth is beautiful to witness.</p>
+                        <p>10. You are perfectly imperfect and I love that.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 17 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">17</div>
+                    <div class="reason-icon">⏰</div>
+                    <h3 class="reason-title">Your Patience</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. You have endless patience with me.</p>
+                        <p>2. You never rush me when I need time.</p>
+                        <p>3. Your calmness soothes my anxiety.</p>
+                        <p>4. You wait for me without complaint.</p>
+                        <p>5. Your patience shows your deep love.</p>
+                        <p>6. You give me space when I need it.</p>
+                        <p>7. Your understanding knows no limits.</p>
+                        <p>8. You handle my moods with grace.</p>
+                        <p>9. Your patience makes our love stronger.</p>
+                        <p>10. I'm grateful for your gentle heart.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reason 18 -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="reason-number">18</div>
+                    <div class="reason-icon">∞</div>
+                    <h3 class="reason-title">You Are You</h3>
+                    <p class="click-hint">Click to reveal</p>
+                </div>
+                <div class="flip-card-back">
+                    <div class="reason-content">
+                        <p>1. There is no one else like you in this world.</p>
+                        <p>2. You are uniquely and perfectly made.</p>
+                        <p>3. Your essence is irreplaceable to me.</p>
+                        <p>4. You are the missing piece of my puzzle.</p>
+                        <p>5. My life wouldn't be complete without you.</p>
+                        <p>6. You are my soulmate, my other half.</p>
+                        <p>7. I can't imagine my future without you.</p>
+                        <p>8. You make my life infinitely better.</p>
+                        <p>9. I fall in love with you more every single day.</p>
+                        <p>10. You are my forever and always.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNO Reverse Section -->
+    <section class="uno-section">
+        <div class="uno-card" onclick="flipUno()">
+            <img src="9 (21).jpg" alt="Pratishta" class="uno-card-image">
+            <div class="uno-card-overlay">
+                <div class="uno-card-inner">
+                    <div class="uno-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <p class="uno-text">UNO Reverse</p>
+                </div>
+            </div>
+        </div>
+        <p class="uno-message">Now It's Your Turn Meri Jaanu... Why Do You Love Me? 😏❤️</p>
+        <div class="response-input">
+            <textarea class="response-textarea" id="loveResponse" rows="4" placeholder="Tell me why you love me..."></textarea>
+            <button class="submit-btn" onclick="submitResponse()">Send Your Love 💕</button>
+        </div>
+    </section>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💖', '💕', '💗', '💓', '💝', '❤️', '💘'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // Flip Card
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Flip UNO Card
+        function flipUno() {
+            const card = document.querySelector('.uno-card');
+            card.style.transform = 'rotateY(180deg)';
+            setTimeout(() => {
+                card.style.transform = 'rotateY(0deg)';
+            }, 1000);
+        }
+
+        // Submit Response
+        function submitResponse() {
+            const response = document.getElementById('loveResponse').value;
+            if (response.trim()) {
+                createHeartExplosion();
+                document.getElementById('loveResponse').value = '';
+                alert('Your love has been received! 💕');
+            }
+        }
+
+        // Heart Explosion
+        function createHeartExplosion() {
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '💝', '💘', '🌹'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'explosion-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.setProperty('--x', (Math.random() - 0.5) * 500 + 'px');
+                heart.style.setProperty('--y', (Math.random() - 0.5) * 500 + 'px');
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // GSAP Animations
+        gsap.from('.page-title', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        gsap.utils.toArray('.flip-card').forEach((card, i) => {
+            gsap.from(card, {
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.05
+            });
+        });
+    </script>
+</body>
+</html>

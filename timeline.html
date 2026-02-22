@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story 💕</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --soft-pink: #ffb6c1;
+            --rose-gold: #b76e79;
+            --lavender: #e6e6fa;
+            --deep-rose: #ff69b4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #ffeef8 0%, #f8e1ff 50%, #ffe4ec 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rose-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .nav-item {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(183,110,121,0.2);
+            color: var(--deep-rose);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 150px 20px 80px;
+        }
+
+        .page-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            color: var(--rose-gold);
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--rose-gold), var(--deep-rose), var(--soft-purple));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+            transform: translateX(50px);
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: white;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+            max-width: 350px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .polaroid {
+            transform: rotate(3deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .polaroid-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--rose-gold);
+            text-align: center;
+        }
+
+        .polaroid-date {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Timeline Content */
+        .timeline-content {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(183,110,121,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--rose-gold);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--rose-gold);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .timeline-text {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Scrapbook Elements */
+        .scrapbook-tape {
+            position: absolute;
+            width: 80px;
+            height: 25px;
+            background: rgba(255,182,193,0.6);
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        .heart-sticker {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatSticker 3s ease-in-out infinite;
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 60px;
+                transform: translateX(0);
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .polaroid {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="home.html" class="nav-item">Home</a>
+        <a href="musicbox.html" class="nav-item">Our Song</a>
+        <a href="timeline.html" class="nav-item active">Our Story</a>
+        <a href="letter.html" class="nav-item">Love Letter</a>
+        <a href="reasons.html" class="nav-item">18 Reasons</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+        <a href="finale.html" class="nav-item">Finale</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="page-title">Our Love Story 💕</h1>
+        <p class="page-subtitle">Every moment with my Babuu is a beautiful memory</p>
+    </header>
+
+    <!-- Timeline -->
+    <div class="timeline">
+        <!-- First Meet -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="scrapbook-tape"></div>
+                <div class="heart-sticker" style="top: -20px; right: -10px;">💫</div>
+                <div class="timeline-date">First Meet 💫</div>
+                <h3 class="timeline-title">The Day We Met</h3>
+                <p class="timeline-text">In a world of billions, our paths crossed. That first glance, that first smile - I knew my life would never be the same. My Bagguuu walked into my life like sunshine breaking through clouds.</p>
+                <div class="polaroid" style="margin-top: 20px;">
+                    <img src="9 (22).jpg" alt="First Meet" class="polaroid-image">
+                    <p class="polaroid-caption">The Beginning</p>
+                    <span class="polaroid-date">Our First Day</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- First Date -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="scrapbook-tape"></div>
+                <div class="heart-sticker" style="top: -20px; left: -10px;">🌹</div>
+                <div class="timeline-date">First Date 🌹</div>
+                <h3 class="timeline-title">Our First Date</h3>
+                <p class="timeline-text">Nervous butterflies, endless conversations, and the beginning of something magical. Every second with my Jaanu felt like a dream I never wanted to wake up from. You made everything perfect.</p>
+                <div class="polaroid" style="margin-top: 20px;">
+                    <img src="9 (23).jpg" alt="First Date" class="polaroid-image">
+                    <p class="polaroid-caption">First Date Magic</p>
+                    <span class="polaroid-date">Unforgettable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Memories -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="scrapbook-tape"></div>
+                <div class="heart-sticker" style="top: -20px; right: -10px;">📸</div>
+                <div class="timeline-date">Special Memories 📸</div>
+                <h3 class="timeline-title">Countless Beautiful Moments</h3>
+                <p class="timeline-text">From sunrise to sunset, every moment spent with my Nanyy becomes a treasure I hold close to my heart. Your laughter is my favorite sound, your smile my favorite sight.</p>
+                <div class="polaroid" style="margin-top: 20px;">
+                    <img src="9 (24).jpg" alt="Memories" class="polaroid-image">
+                    <p class="polaroid-caption">Our Adventures</p>
+                    <span class="polaroid-date">Forever</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forever -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="scrapbook-tape"></div>
+                <div class="heart-sticker" style="top: -20px; left: -10px;">💍</div>
+                <div class="timeline-date">Forever 💍</div>
+                <h3 class="timeline-title">Our Journey Continues</h3>
+                <p class="timeline-text">Through every chapter of our lives, I promise to love my Laddo Rani more with each passing day. You are my best friend, my partner, my everything. Forever isn't long enough with my Meri Dimpli Wali Pratishta.</p>
+                <div class="polaroid" style="margin-top: 20px;">
+                    <img src="9 (25).jpg" alt="Forever" class="polaroid-image">
+                    <p class="polaroid-caption">To Infinity</p>
+                    <span class="polaroid-date">& Beyond</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Timeline Animations
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                },
+                delay: i * 0.1
+            });
+        });
+
+        // Header Animation
+        gsap.from('.page-title', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.page-subtitle', {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            delay: 0.3,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>

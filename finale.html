@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Finale 🎉</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --deep-rose: #ff69b4;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0a1a 0%, #2d1b2d 50%, #1a121a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--rose-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--deep-rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-item {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(183,110,121,0.3);
+            color: var(--deep-rose);
+        }
+
+        /* Finale Container */
+        .finale-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 20px 50px;
+            position: relative;
+        }
+
+        /* Surprise Button */
+        .surprise-btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(183,110,121,0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(183,110,121,0.5);
+        }
+
+        .surprise-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Message Container */
+        .message-container {
+            text-align: center;
+            max-width: 800px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+        }
+
+        .message-container.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .final-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            line-height: 1.4;
+        }
+
+        .sub-message {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+        }
+
+        /* Ring Box */
+        .ring-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .ring-box-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8b0000, #dc143c);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(220,20,60,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-box-lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #a52a2a, #dc143c);
+            border-radius: 20px 20px 0 0;
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 10;
+        }
+
+        .ring-box.open .ring-box-lid {
+            transform: rotateX(-120deg);
+        }
+
+        .ring-box-bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            z-index: 20;
+        }
+
+        .ring {
+            font-size: 4rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease 0.5s;
+        }
+
+        .ring-box.open .ring {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Love Quote Popup */
+        .quote-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, rgba(183,110,121,0.95), rgba(255,105,180,0.95));
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            color: white;
+            z-index: 10001;
+            transition: transform 0.5s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .quote-popup.visible {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .quote-popup h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .quote-popup p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .quote-popup .close-quote {
+            background: white;
+            color: var(--rose-gold);
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quote-popup .close-quote:hover {
+            transform: scale(1.05);
+        }
+
+        /* Heart Fireworks */
+        .heart-firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            animation: heartExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes heartExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 20px;
+            }
+
+            .surprise-btn {
+                font-size: 1.2rem;
+                padding: 15px 35px;
+            }
+
+            .ring-box {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+        <a href="home.html" class="nav-item">Home</a>
+        <a href="musicbox.html" class="nav-item">Our Song</a>
+        <a href="timeline.html" class="nav-item">Our Story</a>
+        <a href="letter.html" class="nav-item">Love Letter</a>
+        <a href="reasons.html" class="nav-item">18 Reasons</a>
+        <a href="gallery.html" class="nav-item">Gallery</a>
+        <a href="finale.html" class="nav-item active">Finale</a>
+    </nav>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Finale Container -->
+    <div class="finale-container">
+        <button class="surprise-btn" onclick="triggerSurprise()">
+            <i class="fas fa-gift"></i> Click for Surprise 🎁
+        </button>
+
+        <div class="message-container" id="messageContainer">
+            <div class="ring-box" id="ringBox" onclick="openRingBox()">
+                <div class="ring-box-lid"></div>
+                <div class="ring-box-body">
+                    <div class="ring-box-bow">🎀</div>
+                    <div class="ring">💍</div>
+                </div>
+            </div>
+
+            <h1 class="final-message">
+                I Love You Beyond Forever<br>
+                Happy Birthday My Love! 🎂💖
+            </h1>
+            <p class="sub-message">
+                You are my today and all of my tomorrows.<br>
+                Every moment with you is a treasure I hold dear.<br>
+                Here's to many more birthdays together! 🥂
+            </p>
+        </div>
+    </div>
+
+    <!-- Quote Popup -->
+    <div class="quote-popup" id="quotePopup">
+        <h3>💕 A Special Message For You 💕</h3>
+        <p id="quoteText"></p>
+        <button class="close-quote" onclick="closeQuote()">Close</button>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 4 + 'px';
+            cursorDot.style.top = e.clientY - 4 + 'px';
+        });
+
+        // Love Quotes
+        const quotes = [
+            "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.",
+            "I saw that you were perfect, and so I loved you. Then I saw that you were not perfect and I loved you even more.",
+            "You are my sun, my moon, and all my stars.",
+            "I would rather spend one lifetime with you, than face all the ages of this world alone.",
+            "You are the finest, loveliest, tenderest, and most beautiful person I have ever known—and even that is an understatement.",
+            "If I know what love is, it is because of you.",
+            "I swear I couldn't love you more than I do right now, and yet I know I will tomorrow.",
+            "You are my heart, my life, my one and only thought.",
+            "To the world you may be one person, but to one person you are the world.",
+            "I love you not because of who you are, but because of who I am when I am with you."
+        ];
+
+        // Trigger Surprise
+        function triggerSurprise() {
+            // Show confetti
+            createConfetti();
+            
+            // Show heart fireworks
+            createHeartFireworks();
+            
+            // Show random quote
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = randomQuote;
+            document.getElementById('quotePopup').classList.add('visible');
+            
+            // Show message container
+            setTimeout(() => {
+                document.getElementById('messageContainer').classList.add('visible');
+            }, 500);
+        }
+
+        // Open Ring Box
+        function openRingBox() {
+            document.getElementById('ringBox').classList.add('open');
+            createHeartFireworks();
+        }
+
+        // Close Quote
+        function closeQuote() {
+            document.getElementById('quotePopup').classList.remove('visible');
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ffb6c1', '#ffd700', '#ff1493', '#ff6347', '#ffa500'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Create Heart Fireworks
+        function createHeartFireworks() {
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '💝', '💘', '🌹'];
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    
+                    for (let j = 0; j < 20; j++) {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart-particle';
+                        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.left = x + 'px';
+                        heart.style.top = y + 'px';
+                        heart.style.setProperty('--tx', (Math.random() - 0.5) * 400 + 'px');
+                        heart.style.setProperty('--ty', (Math.random() - 0.5) * 400 + 'px');
+                        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                        document.body.appendChild(heart);
+                        
+                        setTimeout(() => heart.remove(), 1500);
+                    }
+                }, i * 300);
+            }
+        }
+
+        // Fireworks Canvas
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * canvas.height * 0.5;
+                this.speed = 5;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.exploded = false;
+                this.particles = [];
+            }
+
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.speed;
+                    if (this.y <= this.targetY) {
+                        this.explode();
+                    }
+                } else {
+                    this.particles.forEach((p, i) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.1;
+                        p.alpha -= 0.01;
+                        if (p.alpha <= 0) this.particles.splice(i, 1);
+                    });
+                }
+            }
+
+            explode() {
+                this.exploded = true;
+                for (let i = 0; i < 30; i++) {
+                    const angle = (Math.PI * 2 / 30) * i;
+                    const velocity = Math.random() * 3 + 2;
+                    this.particles.push({
+                        x: this.x,
+                        y: this.y,
+                        vx: Math.cos(angle) * velocity,
+                        vy: Math.sin(angle) * velocity,
+                        alpha: 1,
+                        color: this.color
+                    });
+                }
+            }
+
+            draw() {
+                if (!this.exploded) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                } else {
+                    this.particles.forEach(p => {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fill();
+                        ctx.globalAlpha = 1;
+                    });
+                }
+            }
+        }
+
+        let fireworks = [];
+        let animationId;
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (Math.random() < 0.03) {
+                fireworks.push(new Firework());
+            }
+
+            fireworks.forEach((f, i) => {
+                f.update();
+                f.draw();
+                if (f.exploded && f.particles.length === 0) {
+                    fireworks.splice(i, 1);
+                }
+            });
+
+            animationId = requestAnimationFrame(animateFireworks);
+        }
+
+        animateFireworks();
+
+        // Add falling animation for confetti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // GSAP Animation
+        gsap.from('.surprise-btn', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            ease: 'power3.out'
+        });
+    </script>
+</body>
+</html>
